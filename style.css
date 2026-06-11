@@ -1,0 +1,202 @@
+/* Variables de couleurs et réinitialisation */
+:root {
+    --text-dark: #333333;
+    --text-muted: #757575;
+    --accent-blue: #4ba3e3;
+    --active-cyan: #2cb5cc;
+    --border-light: #e0e0e0;
+    --bg-button: #a3d7f5;
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: #ffffff;
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Layout Principal (Flexbox & Responsive) */
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 100vh;
+    background-color: #ffffff;
+}
+
+/* Section Formulaire (Gauche) */
+.form-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 10%;
+}
+
+.form-header h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    line-height: 1.2;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 40px;
+    max-width: 400px;
+}
+
+/* Structure du Formulaire */
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.input-group label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+/* Style requis : Uniquement la bordure inférieure */
+.input-group input, 
+.input-group select {
+    border: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 8px 0;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background-color: transparent;
+    outline: none;
+    font-family: var(--font-main);
+    width: 100%;
+}
+
+/* Flèche personnalisée pour le select (similaire à l'image) */
+.input-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ccc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 5px) center;
+    cursor: pointer;
+}
+
+/* État actif / sélectionné (Couleur cyan/bleu requise par la consigne) */
+.input-group input:focus,
+.input-group select:focus,
+.input-group.active-group input,
+.input-group.active-group select {
+    border-bottom: 2px solid var(--active-cyan);
+}
+
+.input-group.active-group label {
+    color: var(--active-cyan);
+}
+
+/* Case à cocher */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.checkbox-group input[type="checkbox"] {
+    cursor: pointer;
+    accent-color: var(--active-cyan);
+}
+
+.terms-link {
+    color: var(--active-cyan);
+    text-decoration: none;
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+/* Bouton style pilule avec ombre portée subtile */
+.btn-submit {
+    background-color: var(--bg-button);
+    color: #ffffff;
+    border: none;
+    padding: 14px 0;
+    width: 160px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 50px; /* Forme pilule */
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(163, 215, 245, 0.4); /* Ombre portée */
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--accent-blue);
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* Section Illustration (Droite) */
+.illustration-section {
+    flex: 1;
+    background-color: #fafafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.illustration-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Adaptabilité Écrans (Responsive) --- */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .illustration-section {
+        display: none; /* Masque l'image sur petit écran (mobile) */
+    }
+
+    .form-section {
+        padding: 40px 20px;
+        align-items: center;
+    }
+
+    .form-header, .signup-form {
+        max-width: 100%;
+    }
+}

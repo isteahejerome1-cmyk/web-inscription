@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Success Story</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="container">
+        <section class="form-section">
+            <header class="form-header">
+                <h1>Ready to start your success story?</h1>
+                <p>Signup to our website and start leafing through your favorite literature today!</p>
+            </header>
+
+            <form action="#" method="POST" class="signup-form">
+                
+                <div class="input-group">
+                    <label for="full-name">Full name</label>
+                    <input type="text" id="full-name" name="fullname" placeholder="Jane Doe" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="janedoe@mail.com" required>
+                </div>
+
+                <div class="input-group active-group">
+                    <label for="area-interest">Area of interest</label>
+                    <select id="area-interest" name="interest" required>
+                        <option value="">&nbsp;</option>
+                        <option value="literature">Literature & Fiction</option>
+                        <option value="science">Science & Tech</option>
+                        <option value="history">History & Biography</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#terms-link" class="terms-link">Terms & Conditions</a></label>
+                </div>
+
+                <button type="submit" class="btn-submit">Sign up</button>
+            </form>
+        </section>
+
+        <div class="illustration-section">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1000" alt="Illustration d'une personne qui lit un livre">
+        </div>
+    </main>
+
+</body>
+</html>
